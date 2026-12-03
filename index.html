@@ -11,88 +11,105 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&family=Lora:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261027c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=20261203a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4ZLMVN0MZH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4ZLMVN0MZH');</script>
 </head>
 <body class="home">
 <a id="top"></a>
-<section class="story band" aria-labelledby="h">
+<section class="hero band" id="hero" aria-labelledby="h">
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="wrap">
-  <div class="tiles-slot" aria-hidden="true"></div>
-  <nav class="tiles" aria-label="Site">
-    <a class="tile" href="index.html" aria-label="blueorange home"><img class="mark" src="assets/img/mark.svg" alt=""></a>
-  </nav>
-
-    <div class="home-grid">
-      <h1 id="h"><span class="l">Hello,</span> <span class="l">I’m Matthew.</span></h1>
-      <div class="prose">
-        <p>I lead design teams and build products across a wide range of domains and surfaces. The approach doesn’t change much: understand the real problem, build teams that do great work, and make sure what ships actually matters.</p>
-        <p>The easy problems were solved a long time ago. Let’s make hard things feel simple.</p>
+    <div class="hero-top">
+      <div class="tiles-slot" aria-hidden="true"></div>
+      <nav class="tiles" aria-label="Site">
+        <a class="tile" href="index.html" aria-label="blueorange home"><img class="mark" src="assets/img/mark.svg" alt=""></a>
+      </nav>
+      <div class="hero-links">
+        <a class="ln" href="https://www.linkedin.com/in/mzuckman">LinkedIn</a>
+        <a class="ln" href="mzuckman-resume.pdf">Resume</a>
       </div>
-      <ul class="links">
-        <li><a class="arrow-link" href="https://www.linkedin.com/in/mzuckman"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>LinkedIn</a></li>
-        <li><a class="arrow-link" href="mzuckman-resume.pdf"><span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h7.5M6.5 2.5 10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>Resume</a></li>
-      </ul>
+    </div>
+    <p class="greet">Hello, I’m Matthew.</p>
+    <h1 id="h"><span class="l">The easy problems were<br>solved a long time ago.</span><span class="l">Let’s make hard things<br>feel simple.</span></h1>
+    <div class="hero-intro">
+      <div class="spacer" aria-hidden="true"></div>
+      <p>I lead design teams and build products across a wide range of domains and surfaces. The approach doesn’t change much: understand the real problem, build teams that do great work, and make sure what ships actually matters.</p>
     </div>
   </div>
+  <svg class="grain" aria-hidden="true"><filter id="g1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#g1)"/></svg>
 </section>
 
-<section class="home-cards band" id="more" aria-label="Work">
-  <div class="wrap cards">
-      <a class="card m-rise" href="sgs-as.html">
-        <img class="obj" src="assets/img/objects/sutherland.webp" alt="" width="640" height="640">
-        <span class="txt"><span class="co">Sutherland Global</span><span class="t">Giving agents backup on the hardest calls</span></span>
-      </a>
-      <a class="card m-rise" href="sortly.html">
-        <img class="obj" src="assets/img/objects/sortly.webp" alt="" width="640" height="640">
-        <span class="txt"><span class="co">Sortly</span><span class="t">Making inventory management feel simple</span></span>
-      </a>
-      <a class="card m-rise" href="sgs.html">
-        <img class="obj" src="assets/img/objects/labs.webp" alt="" width="640" height="640">
-        <span class="txt"><span class="co">Sutherland Labs</span><span class="t">Taking the easy questions off agents’ plates</span></span>
-      </a>
-      <a class="card m-rise" href="hired.html">
-        <img class="obj" src="assets/img/objects/hired.webp" alt="" width="640" height="640">
-        <span class="txt"><span class="co">Hired</span><span class="t">Making hiring work for both sides of the table</span></span>
-      </a>
-      <a class="card m-rise" href="tripadvisor.html">
-        <img class="obj" src="assets/img/objects/tripadvisor.webp" alt="" width="640" height="640">
-        <span class="txt"><span class="co">Tripadvisor</span><span class="t">Getting people to trips they’ll remember</span></span>
-      </a>
-      <a class="card m-rise" href="udemy.html">
-        <img class="obj" src="assets/img/objects/udemy.webp" alt="" width="640" height="640">
-        <span class="txt"><span class="co">Udemy</span><span class="t">Putting a good teacher within reach of anyone</span></span>
-      </a>
+<section class="work-list band" id="work" aria-label="Work">
+  <div class="wrap">
+    <a class="wrow" href="sgs-as.html">
+      <div class="wcell"><div class="wtile"><img class="wimg" src="assets/img/objects/sutherland.webp" alt="" width="640" height="640"></div></div>
+      <div class="wtext">
+        <div class="wlabel"><span class="no">01</span><span>Sutherland Global</span></div>
+        <h3><span class="wt">Giving agents backup on the hardest calls</span></h3>
+      </div>
+    </a>
+    <a class="wrow" href="sortly.html">
+      <div class="wcell"><div class="wtile"><img class="wimg" src="assets/img/objects/sortly.webp" alt="" width="640" height="640"></div></div>
+      <div class="wtext">
+        <div class="wlabel"><span class="no">02</span><span>Sortly</span></div>
+        <h3><span class="wt">Making inventory management feel simple</span></h3>
+      </div>
+    </a>
+    <a class="wrow" href="sgs.html">
+      <div class="wcell"><div class="wtile"><img class="wimg" src="assets/img/objects/labs.webp" alt="" width="640" height="640"></div></div>
+      <div class="wtext">
+        <div class="wlabel"><span class="no">03</span><span>Sutherland Labs</span></div>
+        <h3><span class="wt">Taking the easy questions off agents’ plates</span></h3>
+      </div>
+    </a>
+    <a class="wrow" href="hired.html">
+      <div class="wcell"><div class="wtile"><img class="wimg" src="assets/img/objects/hired.webp" alt="" width="640" height="640"></div></div>
+      <div class="wtext">
+        <div class="wlabel"><span class="no">04</span><span>Hired</span></div>
+        <h3><span class="wt">Making hiring work for both sides of the table</span></h3>
+      </div>
+    </a>
+    <a class="wrow" href="tripadvisor.html">
+      <div class="wcell"><div class="wtile"><img class="wimg" src="assets/img/objects/tripadvisor.webp" alt="" width="640" height="640"></div></div>
+      <div class="wtext">
+        <div class="wlabel"><span class="no">05</span><span>Tripadvisor</span></div>
+        <h3><span class="wt">Getting people to trips they’ll remember</span></h3>
+      </div>
+    </a>
+    <a class="wrow" href="udemy.html">
+      <div class="wcell"><div class="wtile"><img class="wimg" src="assets/img/objects/udemy.webp" alt="" width="640" height="640"></div></div>
+      <div class="wtext">
+        <div class="wlabel"><span class="no">06</span><span>Udemy</span></div>
+        <h3><span class="wt">Putting a good teacher within reach of anyone</span></h3>
+      </div>
+    </a>
   </div>
 </section>
 
-<section class="principles band" aria-labelledby="hiw">
-  <div class="wrap"><div class="col">
-    <h2 id="hiw" class="m-rise">How I work</h2>
-    <ol>
-      <li class="principle m-rise"><h3>Grow people. Hold the bar.</h3><p>High expectations are a form of respect. I help people get better at what they do, and I expect the work to be genuinely good.</p></li>
+<section class="how band" aria-labelledby="hiw">
+  <div class="wrap how-grid">
+    <h2 id="hiw">How I work</h2>
+    <ul class="principles">
       <li class="principle m-rise"><h3>Lead from the front.</h3><p>Leadership doesn’t mean stepping away from the work. I get into the product, design the thing, talk to customers, prototype ideas, and fill whatever gap is keeping the team from moving.</p></li>
-      <li class="principle m-rise"><h3>Look at the edges.</h3><p>Interesting things happen at the edges. You won’t find them if you only look where you expect to find them. I get close to the people doing the work, learn the business around it, look for the exceptions and workarounds, and let what I find challenge my assumptions.</p></li>
-      <li class="principle m-rise"><h3>Have a point of view. Stay curious.</h3><p>Strong opinions are useful. Attachment to them isn’t. I take a position and defend it, and I stay curious enough to change course when the evidence—or a better idea—says I should.</p></li>
-      <li class="principle m-rise"><h3>See the whole thing.</h3><p>Good products aren’t collections of good features. The experience, technology, business, content, operations, and strategy all have to work together. I hold the system to the same standard as any individual piece of it, and good work isn’t sacred if it doesn’t serve the whole.</p></li>
-      <li class="principle m-rise"><h3>Give people room. Make the call.</h3><p>I give good people ownership and space to use their judgment. I don’t wait for perfect information or consensus. I make the best call I can, learn, and adjust.</p></li>
-      <li class="principle m-rise"><h3>Measure what changes.</h3><p>I judge work by outcomes, not activity. Did the product get better? Did the customer experience improve? Did the business move? If nothing meaningful changed, shipping isn’t the accomplishment.</p></li>
-    </ol>
-  </div></div>
+      <li class="principle m-rise"><h3>Look at the edges.</h3><p>Interesting things happen at the edges. You won’t find them by looking where you expect. I get close to the people doing the work, learn the business around it, and look for the exceptions and workarounds that challenge my assumptions.</p></li>
+      <li class="principle m-rise"><h3>Grow people. Hold the bar. Give them room.</h3><p>I help people get better at what they do, and I expect the work to be genuinely good. Then I give them the ownership and room to use their judgment.</p></li>
+      <li class="principle m-rise"><h3>Take a position. Stay curious.</h3><p>Strong opinions are useful. Attachment to them isn’t. I take a position and defend it, but stay curious enough to change course when the evidence or a better idea says I should. I don’t wait for perfect information or consensus. I make the best call I can, then learn and adjust.</p></li>
+      <li class="principle m-rise"><h3>See the whole thing. Measure what changes.</h3><p>Good products aren’t collections of good features. The experience, technology, business, and operations all have to work together. I judge the system and the work by outcomes, not activity. If nothing meaningful changed, shipping isn’t the accomplishment.</p></li>
+    </ul>
+  </div>
 </section>
 
-<section aria-label="Footer">
-  <footer class="band">
-    <div class="wrap">
-      <span><a class="ln" href="mzuckman-resume.pdf">Resume</a> · <a class="ln" href="https://www.linkedin.com/in/mzuckman">LinkedIn</a></span>
-      <span class="c">© 2026 Matthew Zuckman</span>
-    </div>
-  </footer>
-</section>
+<footer class="band">
+  <div class="wrap">
+    <span><a class="ln" href="mzuckman-resume.pdf">Resume</a> · <a class="ln" href="https://www.linkedin.com/in/mzuckman">LinkedIn</a></span>
+    <span class="c">© 2026 Matthew Zuckman</span>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/trail.js" defer></script>
 </body>
 </html>

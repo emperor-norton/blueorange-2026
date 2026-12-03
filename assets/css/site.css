@@ -9,12 +9,13 @@
   --footer: #e5e4e3;
   --rule: #e1e0e0;
   --blue: #238dd7;
+  --warm: #524f4a;                 /* home hero + footer */
   --ink: rgba(0, 0, 0, 0.87);      /* headlines, figures */
   --text: rgba(0, 0, 0, 0.78);     /* body, pills */
   --muted: rgba(0, 0, 0, 0.6);     /* labels, captions */
 
   /* Type */
-  --display: "Lora", Georgia, "Times New Roman", serif;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -59,8 +60,9 @@ a.tile:hover { transform: translateY(-3px); }
 .story { background: var(--paper); padding-block: 0 var(--s-96); }
 .story > .wrap { display: flex; flex-direction: column; gap: var(--s-48); }
 .head { display: flex; flex-direction: column; gap: var(--s-32); }
-.eyebrow { margin: 0 0 var(--s-16); font-family: var(--mono); font-weight: 500; font-size: 12px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.eyebrow { margin: 0 0 var(--s-16); font-family: var(--mono); font-weight: 500; font-size: 14px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow .no, .card .co .no { margin-right: var(--s-16); opacity: .65; }
+h1 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
 /* Headline keeps the reading column's left edge but may run wider to the right on desktop. */
 /* Headline stays inside the reading column. */
 .pills { display: flex; flex-wrap: wrap; gap: var(--s-12); margin: 0; padding: 0; list-style: none; }
@@ -87,7 +89,7 @@ h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(
 .prose { display: flex; flex-direction: column; gap: var(--s-24); font-weight: 400; font-size: 18px; line-height: 1.6; color: var(--text); }
 @media (max-width: 600px) { .prose { font-size: 17px; } }
 .prose p, .prose ul { margin: 0; }
-.prose h2 { margin: var(--s-48) 0 calc(-1 * var(--s-8)); font-family: var(--display); font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; color: var(--ink); text-wrap: balance; }
+.prose h2 { margin: var(--s-48) 0 calc(-1 * var(--s-8)); font-family: var(--display); font-size: clamp(26px, 2.6vw, 34px); font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; color: var(--ink); text-wrap: balance; }
 .prose > h2:first-child { margin-top: 0; }
 .prose ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--s-12); }
 .prose li::marker { color: var(--blue); }
@@ -97,7 +99,7 @@ h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(
 /* Unboxed stats: big serif figures on hairline rules. */
 .outcomes { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--s-32); }
 .stat { border-top: 1px solid rgba(0,0,0,.18); padding-top: var(--s-24); color: var(--ink); display: flex; flex-direction: column; gap: var(--s-12); }
-.stat .n { font-family: var(--display); font-size: clamp(48px, 5vw, 64px); font-weight: 600; line-height: 1.1; font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.035em; }
+.stat .n { font-family: var(--display); font-size: clamp(48px, 5vw, 64px); font-weight: 500; line-height: 1.1; font-variant-numeric: lining-nums proportional-nums; letter-spacing: -0.035em; }
 .stat .l { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--muted); }
 .stat .src { margin-top: auto; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
@@ -121,41 +123,7 @@ h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(
 }
 
 /* ---------- Closing line ---------- */
-.closing { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.25; color: var(--ink); text-wrap: balance; }
-
-/* ---------- Home intro ---------- */
-/* Headline and intro share the case studies' centered reading column; the links sit in the left gutter,
-   on the same edge as the logo tile and the cards. */
-/* As the window narrows: the right gutter gives way first (column drifts right, links keep their 120px rail),
-   then the column itself narrows to 520px. Only below 768px does everything stack. */
-.home-grid { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(min(520px, 100%), var(--col)) minmax(0, 1fr); column-gap: var(--s-24); row-gap: var(--s-32); }
-/* The thesis is set as a statement: full width, much larger than anything else on the page. */
-/* Thesis sits in the reading column, set larger than case study headlines. */
-/* Bold comes from scale, not weight: big, light, tightly set.
-   margin-left is optical alignment: Lora's H and I sit ~0.055em in from the origin, so the headline hangs
-   slightly left to put its outer edge on the same line as the paragraph's. */
-.home-grid h1 { grid-column: 2; font-weight: 400; font-size: clamp(48px, 7vw, 92px); line-height: 1; letter-spacing: -0.03em; margin-bottom: var(--s-16); margin-left: -0.035em; }
-.home-grid h1 .l { display: block; }
-/* One headline, then one body style (no bold, no italic), so the eye runs straight down.
-   Body scales up with the headline: ~60 characters a line instead of ~80, and more vertical mass. */
-.home-grid .prose { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.5; }
-.home-grid .prose { grid-column: 2; grid-row: 2; }
-.home-grid .links { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: var(--s-12); margin: 0; padding: 0; list-style: none; }
-/* The links' first line shares a baseline with the paragraph's first line, whatever size the paragraph scales to. */
-.home-grid .links, .home-grid .prose { align-self: baseline; }
-.home .story { padding-bottom: var(--s-96); }
-.home-cards { padding-block: var(--s-96); }
-.arrow-link { display: inline-flex; align-items: baseline; gap: var(--s-8); font-weight: 500; font-size: 18px; color: var(--blue); text-decoration: none; }
-.arrow-link .ic { align-self: center; width: 20px; height: 20px; background: var(--blue); color: #fff; display: grid; place-items: center; border-radius: 2px; transition: transform 250ms var(--ease); }
-.arrow-link:hover .ic { transform: translateX(3px); }
-@media (max-width: 767px) {
-  .home-grid { grid-template-columns: minmax(0, var(--col)); }
-  .home-grid h1, .home-grid .prose { grid-column: 1; }
-  .home-grid .prose { grid-row: 2; }
-  .home-grid .links { grid-column: 1; grid-row: 3; flex-direction: row; gap: var(--s-24); padding: 0; }
-  .home .story { padding-bottom: var(--s-64); }
-  .home-cards { padding-top: var(--s-48); }
-}
+.closing { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.25; color: var(--ink); text-wrap: balance; }
 
 /* ---------- Case study band: each company's color, darkened, at the top and in the footer ---------- */
 /* One light source per page: a soft white glow from the logo tile (top-left of the content column), fading by mid-page. */
@@ -163,33 +131,17 @@ h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(
 .case .story { background:
   radial-gradient(ellipse 1000px 720px at var(--glow-at), rgba(255,255,255,.10), rgba(255,255,255,0) 70%),
   linear-gradient(to bottom, var(--band, var(--paper)) var(--split, 60%), var(--white) var(--split, 60%)); }
-.home .story { background:
-  radial-gradient(ellipse 1000px 720px at var(--glow-at), rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
-  var(--paper); }
 .case .story .eyebrow { color: rgba(255,255,255,.72); }
 .case .story h1 { color: #fff; }
 .case .story .pills li { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.9); }
 .case footer { background: var(--band); }
-.case footer .wrap, .case footer .c { color: rgba(255,255,255,.75); }
-.case footer .ln { color: #fff; background-image: linear-gradient(#7cc3f2, #7cc3f2); }
-.case footer .ln:hover { color: #7cc3f2; }
-
-/* ---------- How I work (home) ---------- */
-.principles { background: var(--paper); padding-block: var(--s-96); }
-.principles h2 { margin: 0 0 var(--s-48); font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; color: var(--ink); }
-.principles ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-/* Each principle: the line on the left, the explanation on the right, hairline between items. */
-/* Same reading column as the case studies: line above, explanation below. */
-.principles .col > * { max-width: 100%; }
-.principle { display: flex; flex-direction: column; gap: var(--s-8); padding-block: var(--s-24) var(--s-32); border-top: 1px solid rgba(0,0,0,.18); }
-.principle:last-child { border-bottom: 1px solid rgba(0,0,0,.18); }
-.principle h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2vw, 26px); line-height: 1.25; color: var(--ink); text-wrap: balance; }
-.principle p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--text); max-width: 60ch; }
-@media (max-width: 760px) { .principles { padding-block: var(--s-64); } }
+.home footer { margin-top: 0; background: var(--warm); }
+.case footer .wrap, .case footer .c, .home footer .wrap, .home footer .c { color: rgba(255,255,255,.75); }
+.case footer .ln, .home footer .ln { color: #fff; background-image: linear-gradient(#7cc3f2, #7cc3f2); }
+.case footer .ln:hover, .home footer .ln:hover { color: #7cc3f2; }
 
 /* ---------- More work band + project cards ---------- */
 .more { background: var(--paper); padding-block: var(--s-96) 0; }
-.home .more { padding-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-16); }
 @media (max-width: 999px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 3; padding: var(--s-24); background: var(--blue); color: var(--white); border-radius: var(--r-lg); overflow: hidden; text-decoration: none; }
@@ -200,8 +152,8 @@ h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(
 .card .obj { position: absolute; top: 0; right: 0; width: 46%; max-width: 210px; aspect-ratio: 1; height: auto; transition: transform 400ms var(--ease); }
 .card:hover .obj, .card:focus-visible .obj { transform: translateY(-8px); }
 .card .txt { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--s-12); }
-.card .co { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-.card .t { min-height: 2.4em; font-family: var(--display); font-weight: 600; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.2; letter-spacing: -0.005em; max-width: 461px; text-wrap: balance; }
+.card .co { font-family: var(--mono); font-weight: 500; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.card .t { min-height: 2.4em; font-family: var(--display); font-weight: 500; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.2; letter-spacing: -0.005em; max-width: 461px; text-wrap: balance; }
 
 footer { margin-top: var(--s-96); background: var(--footer); }
 footer .wrap { min-height: 80px; display: flex; align-items: center; gap: var(--s-32); font-weight: 500; font-size: 15px; }
@@ -226,6 +178,62 @@ footer .c { color: var(--muted); }
   .card:hover .obj { transform: translateY(-6px); }
   .work > .wrap { gap: var(--s-64); }
   footer .wrap { flex-wrap: wrap; gap: var(--s-8) var(--s-24); padding-block: var(--s-24); }
+}
+
+/* ---------- Home ---------- */
+/* Hero: warm gray with a soft light from the logo tile, fine grain, and a pixel wake that follows the pointer (trail.js). */
+.hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 1300px 900px at var(--glow-at), rgba(255,255,255,.24), rgba(255,255,255,.08) 45%, rgba(255,255,255,0) 75%), var(--warm); color: #f6f4f0; }
+.hero #fx { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.hero .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .07; pointer-events: none; }
+.hero > .wrap { position: relative; }
+.hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.hero-top .tiles-slot { width: 100px; flex: none; }
+.hero-links { display: flex; gap: 0 var(--s-24); font-weight: 500; font-size: 15px; color: rgba(255,255,255,.62); }
+.hero-links .ln, .home footer .ln { background-image: linear-gradient(#7cc3f2, #7cc3f2); }
+.hero-links .ln:hover, .hero-links .ln:focus-visible { color: #7cc3f2; }
+.greet { margin: var(--s-64) 0 0; font-weight: 300; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.5; }
+.hero h1 { margin: var(--s-48) 0 0; font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1.06; letter-spacing: -0.02em; color: #f6f4f0; }
+.hero h1 .l { display: block; }
+.hero h1 .l + .l { margin-top: 28px; }
+.hero-intro { display: flex; flex-wrap: wrap; gap: 0 var(--s-48); margin-top: var(--s-48); padding-bottom: var(--s-96); }
+.hero-intro .spacer { flex: 0 0 33%; }
+.hero-intro p { flex: 1 1 0; min-width: 0; max-width: 830px; margin: 0; font-weight: 300; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.5; text-wrap: pretty; }
+
+/* Work list: one row per case study, white band. */
+.work-list { background: var(--white); padding-block: var(--s-64); }
+.wrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-24) var(--s-48); padding-block: var(--s-32); border-bottom: 1px solid rgba(20,20,18,.18); text-decoration: none; color: var(--ink); }
+.wrow:last-child { border-bottom: 0; }
+.wcell { flex: 0 0 33%; min-width: 0; }
+.wtext { flex: 1 1 0; min-width: 0; }
+.wtile { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--blue); }
+.wtile::after { content: ""; position: absolute; inset: 0; background: rgba(0, 32, 64, .12); opacity: 0; transition: opacity 250ms ease; pointer-events: none; }
+.wimg { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 400ms var(--ease); }
+.wlabel { display: flex; gap: var(--s-16); margin-bottom: var(--s-16); font-family: var(--mono); font-weight: 500; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.wlabel .no { color: var(--muted); }
+.wrow h3 { margin: 0; max-width: 15em; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.3vw, 44px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.wt { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px; padding-bottom: 3px; transition: background-size 300ms var(--ease); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (hover: hover) and (pointer: fine) {
+  .wrow:hover .wtile::after, .wrow:focus-visible .wtile::after { opacity: 1; }
+  .wrow:hover .wimg, .wrow:focus-visible .wimg { transform: translateY(-8px); }
+  .wrow:hover .wt, .wrow:focus-visible .wt { background-size: 100% 2px; }
+}
+
+/* How I work: paper band; heading left, principles right. */
+.how { background: var(--paper); padding-block: var(--s-96); }
+.how-grid { display: flex; flex-wrap: wrap; gap: var(--s-48); }
+.how h2 { flex: 0 0 33%; margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -0.005em; text-wrap: balance; }
+.principles { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s-48); }
+.principle h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2vw, 26px); line-height: 1.25; letter-spacing: -0.005em; text-wrap: balance; color: var(--ink); }
+.principle p { margin: var(--s-8) 0 0; max-width: 60ch; font-size: 18px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .hero-top .tiles-slot { width: 64px; }
+}
+@media (max-width: 700px) {
+  .hero-intro .spacer { display: none; }
+  .wcell, .wtext { flex: 1 1 100%; }
+  .wtile { aspect-ratio: 2 / 1; }
+  .how-grid > h2 { flex: 1 1 100%; }
 }
 
 /* ---------- Motion ---------- */
@@ -258,4 +266,3 @@ html.lenis, html.lenis body { height: auto; }
   .m-rise, .m-settle, .card .obj, .readable .s, .tile, .tile img.mark, .tiles { transition: none !important; }
   .m-rise.pending { opacity: 1 !important; transform: none !important; }
 }
-.home footer { margin-top: 0; }
