@@ -1,5 +1,4 @@
-/* blueorange.com — pixel wake for hero bands (home, case studies): a soft, dithered trail that follows the pointer and fades.
-   Listens on #hero, draws on #fx (sized to the canvas, so it can cover just the colored part of a band).
+/* blueorange.com — home hero pixel wake: a soft, dithered trail that follows the pointer and fades.
    Pointer devices only; off for touch and prefers-reduced-motion. */
 (function(){
 const hero=document.getElementById('hero'),cv=document.getElementById('fx');
@@ -10,7 +9,7 @@ const P={cell:3,size:.8,fade:.15,int:.3,depth:1.2};            // size multiplie
 let W=0,H=0,cols=0,rows=0,img=null,data=null,A=null,Bf=null,last=null,running=false,lastT=0,acc=0;
 const B8=(()=>{const m=[[0]];let n=1;while(n<8){const k=n*2,o=Array.from({length:k},()=>Array(k).fill(0));for(let y=0;y<n;y++)for(let x=0;x<n;x++){const v=m[y][x]*4;o[y][x]=v;o[y][x+n]=v+2;o[y+n][x]=v+3;o[y+n][x+n]=v+1}m.length=0;o.forEach(r=>m.push(r));n=k}return m.flat().map(v=>(v+.5)/64)})();
 function size(){
-  const r=cv.getBoundingClientRect();W=r.width;H=r.height;
+  const r=hero.getBoundingClientRect();W=r.width;H=r.height;
   cols=Math.ceil(W/P.cell);rows=Math.ceil(H/P.cell);
   cv.width=cols;cv.height=rows;img=ctx.createImageData(cols,rows);data=img.data;
   A=new Float32Array(cols*rows);Bf=new Float32Array(cols*rows);ctx.clearRect(0,0,cols,rows);
@@ -45,7 +44,7 @@ function frame(now){
   ctx.putImageData(img,0,0);
   if(alive&&!reduce)requestAnimationFrame(frame);else{running=false;ctx.clearRect(0,0,cols,rows)}
 }
-function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function pos(e){const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
 hero.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||reduce)return;
   const[x,y]=pos(e);
@@ -58,6 +57,6 @@ hero.addEventListener('pointermove',e=>{
 });
 hero.addEventListener('pointerleave',()=>{last=null});
 hero.addEventListener('pointerdown',e=>{if(reduce)return;const[x,y]=pos(e);stamp(x/P.cell,y/P.cell,10*P.size*(10/P.cell),.9);kick()});
-const ro=new ResizeObserver(()=>size());ro.observe(hero);ro.observe(cv);
+new ResizeObserver(()=>size()).observe(hero);
 size();
 })();

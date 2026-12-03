@@ -180,11 +180,6 @@ footer .c { color: var(--muted); }
   footer .wrap { flex-wrap: wrap; gap: var(--s-8) var(--s-24); padding-block: var(--s-24); }
 }
 
-/* Case-study bands: the wake covers the colored part only (above the straddling screenshot's midpoint). */
-.case .story { position: relative; }
-.case .story > .wrap { position: relative; }
-.case .story #fx { position: absolute; left: 0; top: 0; width: 100%; height: var(--split, 60%); image-rendering: pixelated; pointer-events: none; }
-
 /* ---------- Home ---------- */
 /* Hero: warm gray with a soft light from the logo tile, fine grain, and a pixel wake that follows the pointer (trail.js). */
 .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 1300px 900px at var(--glow-at), rgba(255,255,255,.24), rgba(255,255,255,.08) 45%, rgba(255,255,255,0) 75%), var(--warm); color: #f6f4f0; }
