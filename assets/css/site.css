@@ -188,7 +188,7 @@ footer .c { color: var(--muted); }
 .hero > .wrap { position: relative; }
 .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .hero-top .tiles-slot { width: 100px; flex: none; }
-.hero-links { display: flex; gap: 0 var(--s-24); font-weight: 500; font-size: 15px; color: rgba(255,255,255,.62); }
+.hero-links { display: flex; gap: 0 var(--s-24); font-weight: 500; font-size: 15px; color: rgba(255,255,255,.72); }
 .hero-links .ln, .home footer .ln { background-image: linear-gradient(#7cc3f2, #7cc3f2); }
 .hero-links .ln:hover, .hero-links .ln:focus-visible { color: #7cc3f2; }
 .greet { margin: var(--s-64) 0 0; font-weight: 300; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.5; }
@@ -229,6 +229,10 @@ footer .c { color: var(--muted); }
 @media (max-width: 760px) {
   .hero-top .tiles-slot { width: 64px; }
 }
+@media (max-width: 600px) {
+  .hero h1 br { display: none; }   /* phones: let the lines balance themselves instead of stranding a word */
+}
+@media (max-width: 400px) { .hero h1 { font-size: 38px; } }   /* smallest phones: keeps "The easy problems" on one line */
 @media (max-width: 700px) {
   .hero-intro .spacer { display: none; }
   .wcell, .wtext { flex: 1 1 100%; }
