@@ -79,7 +79,7 @@
   function tilesCheck() {
     if (!tiles) return;
     // Step aside only while the blue project cards pass under the tiles, then come back.
-    var grid = document.querySelector('.cards');
+    var grid = document.querySelector('.cards, .work-list');
     var g = grid && grid.getBoundingClientRect();
     var tb = tiles.getBoundingClientRect().height + 16;
     var hide = g ? (g.top < tb && g.bottom > 0) : false;
