@@ -47,7 +47,7 @@ a { color: inherit; }
 
 /* ---------- Logo tiles: fixed top-left, shrink on scroll, step aside at the cards ---------- */
 .tiles-slot { height: 100px; }
-.tiles { position: fixed; z-index: 30; top: env(safe-area-inset-top, 0px); left: max(max(var(--s-16), env(safe-area-inset-left, 0px)), calc((100vw - var(--wrap)) / 2)); display: flex; gap: 1px; transition: opacity 300ms ease, transform 300ms var(--ease); }
+.tiles { position: fixed; z-index: 30; top: env(safe-area-inset-top, 0px); left: max(max(var(--s-16), env(safe-area-inset-left, 0px)), calc((100% - var(--wrap)) / 2)); display: flex; gap: 1px; transition: opacity 300ms ease, transform 300ms var(--ease); }
 .tiles.away { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 .tile { width: 100px; height: 100px; background: var(--blue); display: grid; place-items: center; overflow: hidden; transition: width 400ms var(--ease), height 400ms var(--ease), transform 300ms var(--ease); }
 .tile img.mark { width: 62px; height: 62px; transition: width 400ms var(--ease), height 400ms var(--ease); }
